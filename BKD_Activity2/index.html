@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest Registration Form</title>
+  <!-- Link to External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>TechFest 2026</h1>
+      <p>Student Event Registration Portal</p>
+    </header>
+
+    <!-- Notification Banner -->
+    <div id="statusAlert" class="alert"></div>
+
+    <form id="registrationForm" novalidate>
+      <!-- Student Name -->
+      <div class="form-group">
+        <label for="studentName">Student Name *</label>
+        <input type="text" id="studentName" placeholder="e.g. John Doe">
+        <span class="error-msg" id="nameError"></span>
+      </div>
+
+      <!-- SAP ID -->
+      <div class="form-group">
+        <label for="sapId">SAP ID *</label>
+        <input type="text" id="sapId" placeholder="e.g. 500084321">
+        <span class="error-msg" id="sapError"></span>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">University Email *</label>
+        <input type="email" id="email" placeholder="e.g. john.doe@stu.upes.ac.in">
+        <span class="error-msg" id="emailError"></span>
+      </div>
+
+      <!-- Mobile Number -->
+      <div class="form-group">
+        <label for="mobile">Mobile Number (10 Digits) *</label>
+        <input type="tel" id="mobile" placeholder="e.g. 9876543210" maxlength="10">
+        <span class="error-msg" id="mobileError"></span>
+      </div>
+
+      <!-- Semester -->
+      <div class="form-group">
+        <label for="semester">Semester *</label>
+        <select id="semester">
+          <option value="">-- Select Semester --</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+        <span class="error-msg" id="semesterError"></span>
+      </div>
+
+      <!-- Event Selection -->
+      <div class="form-group">
+        <label for="event">Selected Event *</label>
+        <select id="event">
+          <option value="">-- Select Event --</option>
+          <option value="Hackathon">24-Hr Hackathon</option>
+          <option value="Web Crafters">Web Development Sprint</option>
+          <option value="RoboWars">RoboWars</option>
+          <option value="Code Debugging">Bug Hunter (Debugging)</option>
+        </select>
+        <span class="error-msg" id="eventError"></span>
+      </div>
+
+      <!-- Skills (Checkboxes) -->
+      <div class="form-group">
+        <label>Skills / Interests * (Select at least one)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" name="skills" value="HTML/CSS"> HTML/CSS</label>
+          <label class="checkbox-label"><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+          <label class="checkbox-label"><input type="checkbox" name="skills" value="Python"> Python</label>
+          <label class="checkbox-label"><input type="checkbox" name="skills" value="C/C++"> C/C++</label>
+          <label class="checkbox-label"><input type="checkbox" name="skills" value="UI/UX"> UI/UX Design</label>
+        </div>
+        <span class="error-msg" id="skillsError"></span>
+      </div>
+
+      <button type="submit" class="btn-submit">Register Now</button>
+    </form>
+  </div>
+
+  <!-- Real-time Registered Candidates Table -->
+  <div class="table-container">
+    <h2>Registered Students (<span id="regCount">0</span>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>SAP ID</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Sem</th>
+          <th>Event</th>
+          <th>Skills</th>
+        </tr>
+      </thead>
+      <tbody id="registrationsTableBody">
+        <tr>
+          <td colspan="8" style="text-align: center; color: var(--text-muted);">No registrations yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Link to External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPES TechFest Connect 2026</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- 1. EXTERNAL CSS -->
+  <style>
+    :root{
+      --bg:#070b16;
+      --bg2:#0b1020;
+      --card:rgba(15,23,42,.72);
+      --card-strong:rgba(17,25,45,.92);
+      --line:rgba(148,163,184,.16);
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --cyan:#38bdf8;
+      --blue:#6366f1;
+      --violet:#a855f7;
+      --pink:#ec4899;
+      --green:#34d399;
+      --shadow:0 24px 70px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family:Inter,system-ui,sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%,rgba(56,189,248,.12),transparent 28rem),
+        radial-gradient(circle at 85% 18%,rgba(168,85,247,.12),transparent 30rem),
+        linear-gradient(180deg,var(--bg),var(--bg2) 45%,#080c18);
+      min-height:100vh;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom,black,transparent 80%);
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    .announcement-bar{
+      position:relative;z-index:20;
+      padding:.72rem 1rem;
+      text-align:center;
+      font-size:.82rem;
+      letter-spacing:.01em;
+      background:linear-gradient(90deg,#0284c7,#6366f1,#d946ef);
+      box-shadow:0 4px 30px rgba(99,102,241,.22);
+    }
+
+    .single-screen-container{
+      min-height:calc(100vh - 42px);
+      display:grid;place-items:center;padding:48px 20px;
+      position:relative;overflow:hidden;
+      transition:opacity .3s ease;
+    }
+    .single-screen-container:before,.single-screen-container:after{
+      content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none;
+    }
+    .single-screen-container:before{
+      width:360px;height:360px;background:rgba(56,189,248,.13);left:-130px;top:15%;
+    }
+    .single-screen-container:after{
+      width:420px;height:420px;background:rgba(168,85,247,.12);right:-160px;bottom:5%;
+    }
+    .glass-card{
+      position:relative;
+      background:linear-gradient(145deg,rgba(30,41,59,.74),rgba(15,23,42,.62));
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+    }
+    .register-card{
+      width:min(760px,100%);
+      padding:42px;
+      overflow:hidden;
+    }
+    .register-card:before{
+      content:"";position:absolute;left:0;right:0;top:0;height:2px;
+      background:linear-gradient(90deg,var(--cyan),var(--blue),var(--pink));
+    }
+    .brand-badge,.badge-pill,.section-tag,.comp-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid rgba(56,189,248,.22);
+      background:rgba(56,189,248,.08);
+      color:#bae6fd;
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:.76rem;font-weight:700;letter-spacing:.03em;
+    }
+    .register-title{font-size:clamp(2rem,5vw,3rem);margin:18px 0 10px;letter-spacing:-.04em}
+    .register-subtitle{color:var(--muted);line-height:1.7;max-width:620px;margin:0 0 30px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .form-group{display:flex;flex-direction:column;gap:8px}
+    .form-group.full-width{grid-column:1/-1}
+    label{font-size:.8rem;font-weight:700;color:#cbd5e1}
+    input,select{
+      width:100%;border:1px solid rgba(148,163,184,.18);border-radius:13px;
+      background:rgba(2,6,23,.52);color:var(--text);padding:13px 14px;
+      outline:none;transition:.2s;
+    }
+    input::placeholder{color:#64748b}
+    input:focus,select:focus{
+      border-color:rgba(56,189,248,.65);
+      box-shadow:0 0 0 4px rgba(56,189,248,.1);
+      background:rgba(2,6,23,.72);
+    }
+    select option{background:#0f172a}
+    .btn-form-submit,.btn-primary,.btn-secondary{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      border:0;cursor:pointer;border-radius:13px;padding:13px 18px;
+      font-weight:800;transition:transform .2s,box-shadow .2s,filter .2s;
+    }
+    .btn-form-submit{width:100%;margin-top:26px!important;background:linear-gradient(135deg,#0ea5e9,#4f46e5)!important;box-shadow:0 12px 30px rgba(37,99,235,.25)}
+    .btn-form-submit:hover,.btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+    .hidden-screen{display:none}
+    .navbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(7,11,22,.72);border-bottom:1px solid var(--line);
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    }
+    .nav-container{
+      width:min(1180px,calc(100% - 40px));margin:auto;min-height:72px;
+      display:flex;align-items:center;justify-content:space-between;gap:25px;
+    }
+    .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+    .brand-icon{
+      display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,#38bdf8,#6366f1);box-shadow:0 8px 25px rgba(99,102,241,.3)
+    }
+    .brand-text{font-size:1rem}.brand-highlight{color:var(--cyan)}
+    .nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+    .nav-links a{font-size:.82rem;color:#94a3b8;transition:.2s}
+    .nav-links a:hover{color:#fff}
+    .user-badge{
+      font-size:.72rem;font-weight:800;color:#a7f3d0;
+      background:rgba(16,185,129,.09);border:1px solid rgba(52,211,153,.2);
+      border-radius:999px;padding:8px 12px
+    }
+
+    .hero{position:relative;overflow:hidden;padding:110px 20px 95px}
+    .hero-bg-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(99,102,241,.13);filter:blur(70px);left:50%;top:0;transform:translateX(-50%);pointer-events:none}
+    .hero-container{position:relative;width:min(1000px,100%);margin:auto;text-align:center}
+    .badge-pill{margin-bottom:20px}
+    .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(52,211,153,.1)}
+    .hero-title{
+      margin:0;
+      background:linear-gradient(135deg,#fff 20%,#7dd3fc 55%,#c084fc 95%);
+      background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      font-size:clamp(3.2rem,8vw,6.7rem);font-weight:800;line-height:.98;letter-spacing:-.065em
+    }
+    .hero-description{max-width:700px;margin:26px auto 0;color:var(--muted);font-size:1rem;line-height:1.8}
+    .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+    .btn-primary{color:white;background:linear-gradient(135deg,#0284c7,#4f46e5);box-shadow:0 12px 35px rgba(37,99,235,.24)}
+    .btn-secondary{color:#e2e8f0;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+    .hero-stats{
+      display:flex;justify-content:center;align-items:center;gap:38px;margin-top:58px
+    }
+    .stat-item{display:flex;flex-direction:column;gap:5px}
+    .stat-number{font-size:1.35rem;font-weight:800}
+    .stat-label{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.12em}
+    .stat-divider{height:38px;width:1px;background:var(--line)}
+
+    .section{padding:92px 20px}
+    .bg-dim{background:rgba(255,255,255,.018);border-top:1px solid rgba(148,163,184,.06);border-bottom:1px solid rgba(148,163,184,.06)}
+    .section-header{width:min(1180px,100%);margin:0 auto 35px}
+    .section-tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.13em}
+    .section-title{font-size:clamp(2rem,4vw,3rem);margin:14px 0 0;letter-spacing:-.04em}
+    .grid-3,.grid-2{width:min(1180px,100%);margin:auto;display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .info-card,.comp-card,.speaker-card{padding:26px;transition:transform .25s,border-color .25s,background .25s}
+    .info-card:hover,.comp-card:hover,.speaker-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.25);background:rgba(17,25,45,.82)}
+    .card-icon{
+      width:45px;height:45px;display:grid;place-items:center;border-radius:13px;
+      background:rgba(56,189,248,.08);font-size:1.25rem;margin-bottom:22px
+    }
+    .info-card h3,.comp-card h3{margin:0 0 8px;font-size:1.1rem}
+    .card-value{margin:0;font-weight:700;color:#e2e8f0;line-height:1.5}
+    .card-subtext{display:block;margin-top:7px;color:#64748b;font-size:.78rem}
+    .comp-header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:25px}
+    .comp-badge{font-size:.64rem;padding:6px 9px}
+    .prize-tag{font-size:.68rem;font-weight:800;color:#a7f3d0}
+    .comp-card h3{font-size:1.35rem}
+    .comp-card p{color:var(--muted);font-size:.88rem;line-height:1.7}
+    .comp-features{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
+    .comp-features li{font-size:.76rem;color:#cbd5e1}
+    .speaker-card{display:flex;gap:18px;align-items:flex-start}
+    .speaker-avatar{
+      flex:0 0 58px;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+      font-weight:800;background:linear-gradient(135deg,#0ea5e9,#8b5cf6);box-shadow:0 10px 28px rgba(99,102,241,.2)
+    }
+    .speaker-info h3{margin:2px 0 5px}.speaker-role{margin:0;color:#67e8f9;font-size:.75rem;font-weight:700}
+    .speaker-bio{margin:10px 0 0;color:var(--muted);font-size:.82rem;line-height:1.6}
+    .footer{border-top:1px solid var(--line);padding:65px 20px 25px;background:rgba(0,0,0,.15)}
+    .footer-container{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
+    .footer-desc{max-width:380px;color:#64748b;font-size:.8rem;line-height:1.7}
+    .footer h4{margin:0 0 15px;font-size:.82rem}
+    .footer p{color:#64748b;font-size:.76rem;line-height:1.7;margin:7px 0}
+    .footer-bottom{width:min(1180px,100%);margin:45px auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+    .footer-bottom p{margin:0}
+
+    @media(max-width:820px){
+      .nav-links{display:none}.nav-container{min-height:64px}
+      .grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}
+      .footer-container{grid-template-columns:1fr;gap:28px}
+    }
+    @media(max-width:600px){
+      .register-card{padding:26px 20px}.form-grid{grid-template-columns:1fr}
+      .form-group.full-width{grid-column:auto}.hero{padding:82px 18px 70px}
+      .hero-stats{gap:18px;flex-wrap:wrap}.stat-divider{display:none}
+      .section{padding:70px 18px}.comp-header{align-items:flex-start}
+      .user-badge{display:none}
+    }
+  </style>
+
+  <!-- 2. INTERNAL CSS -->
+  <style>
+    .announcement-bar {
+      background: linear-gradient(90deg, #0284c7 0%, #6366f1 50%, #d946ef 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .hero-title {
+      /* CASCADING DEMONSTRATIO*/
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <aside class="announcement-bar">
+    📢 <strong><h1>Important Announcement:</h1></strong> Early registrations are open! Over $5,000 in hackathon prizes and developer swag available.
+        <h1>Featured competitions:
+                @Hackathon
+                @Code Challenge
+                @AI Challenge
+                @chance to get internship
+                @PPO.</h1>      
+  </aside>
+
+  <!-- SCREEN 1: SINGLE-SCREEN REGISTRATION PAGE-->
+  <section id="registration-screen" class="single-screen-container">
+    <div class="glass-card register-card">
+      <div class="brand-badge">⚡ TechFest Connect 2026</div>
+      <h1 class="register-title">Student Registration</h1>
+      <p class="register-subtitle">Register now to unlock full access to hackathons, AI challenges, workshops, and speaker keynotes.</p>
+
+      <form id="techfest-form" onsubmit="handleRegistration(event)">
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" placeholder="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">University Email *</label>
+            <input type="email" id="email" placeholder="name.sapid@stu.upes.ac.in" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 9999900000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="university">University / Organization *</label>
+            <input type="text" id="university" placeholder="upes" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="track">Select Primary Event Track *</label>
+            <select id="track" required>
+              <option value="" disabled selected>-- Choose your event track --</option>
+              <option value="hackathon">24-Hour Hackathon ($2,500 Pool)</option>
+              <option value="ai">AI & ML Challenge ($1,500 Pool)</option>
+              <option value="coding">Speed Coding Clash ($1,000 Pool)</option>
+              <option value="gaming">LAN Gaming Tournament</option>
+              <option value="talks">Technical Talks & Keynotes Only</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- 3. INLINE CSS DEMONSTRATION -->
+        <button 
+          type="submit" 
+          class="btn-form-submit"
+        >
+          Complete Registration & Continue to Portal →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: MAIN TECHFEST WEBPAGE-->
+  <div id="main-content" class="hidden-screen">
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-brand">
+          <span class="brand-icon">⚡</span>
+          <span class="brand-text">UPESTechFest<span class="brand-highlight">Connect</span></span>
+        </a>
+        
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#competitions">Competitions</a></li>
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <span id="user-badge" class="user-badge">Status: Registered Successfully</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="about">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-container">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span> Welcome, <span id="welcome-name">Participant</span>!
+        </div>
+        
+        <h1 class="hero-title">Innovate. Code. Elevate.</h1>
+        
+        <p class="hero-description">
+          Welcome to TechFest Connect! You are registered for the event. Explore the upcoming technical competitions, schedule, venue details, and keynote speakers below.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#competitions" class="btn-primary">View My Competitions</a>
+          <a href="#schedule" class="btn-secondary">Check Schedule</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">2,000+</span>
+            <span class="stat-label">Attendees</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">$5,000</span>
+            <span class="stat-label">Prize Pool</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">36 Hours</span>
+            <span class="stat-label">Non-stop Coding</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Event Schedule Details -->
+    <section class="section" id="schedule">
+      <div class="section-header">
+        <span class="section-tag">Key Details</span>
+        <h2 class="section-title">Event Schedule & Venue</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass-card info-card">
+          <div class="card-icon">📅</div>
+          <h3>Event Dates</h3>
+          <p class="card-value">November 12 – 14, 2026</p>
+          <span class="card-subtext">3 Full Days of Activities</span>
+        </div>
+
+        <div class="glass-card info-card">
+          <div class="card-icon">⏰</div>
+          <h3>Daily Timing</h3>
+          <p class="card-value">09:00 AM – 08:00 PM IST</p>
+          <span class="card-subtext">Keynotes start daily at 10:00 AM</span>
+        </div>
+
+        <div class="glass-card info-card">
+          <div class="card-icon">📍</div>
+          <h3>Venue</h3>
+          <p class="card-value">Main Campus Auditorium</p>
+          <span class="card-subtext">Academic Block 3 & CS Labs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Competitions Section -->
+    <section class="section bg-dim" id="competitions">
+      <div class="section-header">
+        <span class="section-tag">Challenges</span>
+        <h2 class="section-title">Featured Competitions</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card comp-card">
+          <div class="comp-header">
+            <span class="comp-badge">Flagship Track</span>
+            <span class="prize-tag">$2,500 Prize</span>
+          </div>
+          <h3>24-Hour Hackathon</h3>
+          <p>Architect and deploy functional cloud or full-stack software products to address real-world problem statements.</p>
+          <ul class="comp-features">
+            <li>✓ Teams of 2 to 4 members</li>
+            <li>✓ Free Cloud infrastructure credits</li>
+            <li>✓ 1-on-1 industry mentorship</li>
+          </ul>
+        </div>
+
+        <div class="glass-card comp-card">
+          <div class="comp-header">
+            <span class="comp-badge">AI Track</span>
+            <span class="prize-tag">$1,500 Prize</span>
+          </div>
+          <h3>AI & ML Challenge</h3>
+          <p>Train, fine-tune, and optimize deep learning models under strict benchmark and latency constraints.</p>
+          <ul class="comp-features">
+            <li>✓ Computer Vision & NLP challenges</li>
+            <li>✓ Dedicated GPU cluster access</li>
+            <li>✓ Evaluated on speed & precision</li>
+          </ul>
+        </div>
+
+        <div class="glass-card comp-card">
+          <div class="comp-header">
+            <span class="comp-badge">Algorithmic</span>
+            <span class="prize-tag">$1,000 Prize</span>
+          </div>
+          <h3>Speed Coding Clash</h3>
+          <p>Solve advanced data structures and algorithmic challenges across rapid 15-minute competitive rounds.</p>
+          <ul class="comp-features">
+            <li>✓ Individual participation</li>
+            <li>✓ Automated test suite evaluations</li>
+            <li>✓ Multi-language support (C++, Java, Python)</li>
+          </ul>
+        </div>
+
+        <div class="glass-card comp-card">
+          <div class="comp-header">
+            <span class="comp-badge">Esports</span>
+            <span class="prize-tag">Trophies & Swag</span>
+          </div>
+          <h3>LAN Gaming Tournament</h3>
+          <p>Compete in high-intensity tactical esports tournaments featuring live broadcast coverage and commentary.</p>
+          <ul class="comp-features">
+            <li>✓ Valorant & Rocket League brackets</li>
+            <li>✓ High refresh rate arena monitors</li>
+            <li>✓ Live streamed on digital channels</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keynote Speakers & Mentors -->
+    <section class="section" id="speakers">
+      <div class="section-header">
+        <span class="section-tag">Thought Leaders</span>
+        <h2 class="section-title">Speakers & Mentors</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card speaker-card">
+          <div class="speaker-avatar">DR</div>
+          <div class="speaker-info">
+            <h3>Dr. Rajesh Sharma</h3>
+            <p class="speaker-role">Chief AI Scientist @ TechCorp</p>
+            <p class="speaker-bio">Keynote Talk: <em>"Building Production-Grade Generative AI Systems"</em></p>
+          </div>
+        </div>
+
+        <div class="glass-card speaker-card">
+          <div class="speaker-avatar">AV</div>
+          <div class="speaker-info">
+            <h3>Ananya Verma</h3>
+            <p class="speaker-role">Staff Engineer @ CloudScale</p>
+            <p class="speaker-bio">Workshop: <em>"Kubernetes Microservices & High-Availability Pipelines"</em></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-container">
+        <div class="footer-col">
+          <a href="#" class="nav-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">TechFest<span class="brand-highlight">Connect</span></span>
+          </a>
+          <p class="footer-desc">Empowering student developers and technical innovators through competitions, talks, and networking.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <p>📧 Email: support@techfestconnect.edu</p>
+          <p>📞 Phone: +91 98765 43210</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Venue Address</h4>
+          <p>Department of Computer Science & Engineering</p>
+          <p>University Campus, Academic Block 3, Dehradun</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 TechFest Connect. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript Single-Screen Transition Logic -->
+  <script>
+    function handleRegistration(event) {
+      event.preventDefault();
+
+      // Extract User Input Name
+      const nameInput = document.getElementById('fullname').value;
+
+      // Hide Registration Screen
+      const regScreen = document.getElementById('registration-screen');
+      regScreen.style.opacity = '0';
+      
+      setTimeout(() => {
+        regScreen.style.display = 'none';
+
+        // Reveal Main Webpage Screen
+        const mainScreen = document.getElementById('main-content');
+        mainScreen.classList.remove('hidden-screen');
+        mainScreen.style.display = 'block';
+
+        // Update welcome badge with participant's name
+        if (nameInput) {
+          document.getElementById('welcome-name').textContent = nameInput;
+        }
+
+        // Scroll smoothly to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+         document.querySelectorAll('.nav-links a').forEach(link => {
+           link.addEventListener('click', () => {
+             document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+             link.classList.add('active');
+           });
+         });
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
